@@ -3,25 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seek Him Daily</title>
-<meta name="description" content="Seek Him Daily: read the Bible one chapter a day.">
+<title>Seek Him Daily: read the whole Bible, one chapter a day</title>
+<meta name="description" content="A daily Bible reading app for iPhone and iPad. One chapter a day, a streak with grace in it, and a story that grows with every chapter.">
+<meta property="og:title" content="Seek Him Daily">
+<meta property="og:description" content="Read the whole Bible, one chapter a day.">
+<meta property="og:image" content="https://seekhimdaily.app/img/share.png">
+<meta property="og:url" content="https://seekhimdaily.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6836085130">
+<meta name="theme-color" content="#14223B">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
-  :root { --bg: #F4F3EE; --ink: #1C2433; --muted: #5F6875; --navy: #1E3050; --olive: #6F8443; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #12161E; --ink: #ECEDE8; --muted: #A7AEB8; --navy: #9DB4DA; --olive: #A9BC7E; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 16px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 36px; margin: 0 0 8px; }
-  p { color: var(--muted); }
-  a { color: var(--navy); }
-  .eyebrow { color: var(--olive); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px; }
+@font-face { font-family: "DM Serif Display"; src: url(DMSerifDisplay_400Regular.ttf); font-display: swap; }
+@font-face { font-family: "DM Serif Display"; font-style: italic; src: url(DMSerifDisplay_400Regular_Italic.ttf); font-display: swap; }
+:root { --navy: #1E3050; --deep: #14223B; --stone: #F4F3EE; --card: #fff; --ink: #1C2433; --muted: #59626F; --line: #E2E4DA; --sun: #C26A3D; --ray: #E8A272; --cream: #F7F1E6; --olive: #4F6230; --gold: #F5EDD8; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
+h3 { font-size: 1.5rem; line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ray); outline-offset: 4px; border-radius: 6px; }
+.wrap { width: min(1120px, 100% - 2.75rem); margin-inline: auto; }
+.btn { display: inline-block; background: var(--ray); color: #2A1408; font-weight: 650; font-size: 1.0625rem; text-decoration: none; padding: .95rem 1.6rem; border-radius: 14px; transition: background .15s; }
+.btn:hover { background: #F3B78D; }
+
+.phone { width: 286px; border-radius: 40px; padding: 9px; background: #15181E; box-shadow: 0 26px 60px rgba(12, 20, 38, .28); flex: none; }
+.phone div { border-radius: 31px; overflow: hidden; background: #F4F3EE; padding-top: 20px; }
+.phone.dark div { background: #17130F; }
+.phone img { display: block; width: 100%; height: auto; }
+
+/* Dawn */
+.dawn { position: relative; overflow: hidden; background: linear-gradient(180deg, #101B33 0%, #1E3050 48%, #4B4A6B 82%, #8C6468 100%); color: var(--cream); }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; position: relative; z-index: 2; }
+.brand { display: flex; align-items: center; gap: .7rem; font-family: "DM Serif Display", Georgia, serif; font-size: 1.3rem; text-decoration: none; }
+.brand img { width: 38px; height: 38px; border-radius: 9px; }
+.top a.get { font-weight: 600; font-size: 1rem; text-underline-offset: 5px; text-decoration-color: var(--ray); padding: .6rem 0; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; min-height: 620px; }
+.hero h1 { font-size: clamp(2.9rem, 6.6vw, 5rem); line-height: 1; }
+.hero h1 em, .close h2 em { color: #F0B074; display: block; }
+.hero p.lead { font-size: 1.2rem; line-height: 1.55; max-width: 29rem; margin: 1.5rem 0 2rem; color: #DDE0E8; }
+.hero .note { margin-top: 1rem; font-size: .97rem; color: #CBD0DC; }
+.rise { position: relative; align-self: end; height: 610px; display: flex; justify-content: center; }
+.rise svg { position: absolute; width: 790px; left: 50%; bottom: 0; transform: translateX(-50%); }
+.rise .phone { position: absolute; top: 184px; width: 300px; }
+
+/* Parts of the day */
+.part { padding: 6.5rem 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+.row .show { display: flex; justify-content: center; }
+.row.flip .show { order: -1; }
+.part p.say { font-size: 1.15rem; color: var(--muted); margin-top: 1.2rem; max-width: 31rem; }
+.points { margin: 1.8rem 0 0; padding: 0; list-style: none; max-width: 31rem; }
+.points li { padding: .85rem 0; border-top: 1px solid var(--line); }
+.points strong { font-weight: 650; }
+
+.read { background: var(--card); }
+.read .intro { max-width: 40rem; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+.panel { background: var(--stone); border-radius: 26px; padding: 2.2rem 2.2rem 0; overflow: hidden; display: flex; flex-direction: column; }
+.panel p { color: var(--muted); margin: .7rem 0 2rem; }
+.panel .phone { align-self: center; margin-top: auto; height: 430px; border-radius: 40px 40px 0 0; padding-bottom: 0; overflow: hidden; box-shadow: 0 10px 40px rgba(12, 20, 38, .16); }
+.panel .phone div { border-radius: 31px 31px 0 0; }
+
+.night { background: #17130F; color: #F4EBDD; }
+.night p.say { color: #C9BCA8; }
+.night .phone { box-shadow: 0 0 0 1px #4A3D2D, 0 0 90px rgba(225, 180, 95, .13); background: #2A231B; }
+
+.cost .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem; margin-top: 2.6rem; }
+.plan { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 2.2rem; }
+.plan.plus { background: var(--gold); border-color: #E6D6AC; }
+.plan .price { font-size: 1.05rem; font-weight: 650; margin: .5rem 0 1rem; }
+.plan p + p { margin-top: .9rem; }
+.small { font-size: .95rem; color: var(--muted); margin-top: 1.4rem; max-width: 46rem; }
+
+.close { background: linear-gradient(180deg, #1E3050, #14223B); color: var(--cream); text-align: center; padding: 6rem 0 2.2rem; }
+.close svg.dove { width: 108px; height: 108px; margin-bottom: 1rem; }
+.close blockquote { margin: 0 auto 2.2rem; max-width: 40rem; }
+.close h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.18; }
+.close cite { display: block; font-style: normal; margin-top: 1rem; color: #CBD0DC; }
+footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .16); display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; justify-content: center; color: #CBD0DC; font-size: 1rem; }
+footer a { padding: .5rem 0; text-underline-offset: 4px; }
+
+@media (max-width: 820px) {
+  .hero, .row, .duo, .cost .grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; gap: 1rem; }
+  .rise { height: 500px; }
+  .rise .phone { width: 244px; top: 146px; }
+  .rise svg { width: 630px; }
+  .part { padding: 4.5rem 0; }
+  .row { gap: 2.8rem; }
+  .row.flip .show { order: 0; }
+  .panel { padding: 1.7rem 1.5rem 0; }
+  .plan { padding: 1.7rem; }
+}
+@media (max-width: 380px) { .phone, .rise .phone { width: 260px; } .brand { font-size: 1.15rem; } }
 </style>
 </head>
 <body>
+<header class="dawn">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/"><img src="img/icon.png" alt="">Seek Him Daily</a>
+      <a class="get" href="https://apps.apple.com/app/id6836085130">Get the app</a>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Read the whole Bible, <em>one chapter a day</em></h1>
+        <p class="lead">Open the app and today’s chapter is waiting. Miss a day and there’s grace for that, so you can pick up where you left off.</p>
+        <a class="btn" href="https://apps.apple.com/app/id6836085130">Get it on the App Store</a>
+        <p class="note">Free to download for iPhone and iPad</p>
+      </div>
+      <div class="rise">
+        <svg viewBox="0 0 900 600" aria-hidden="true"><circle cx="450" cy="430" r="290" fill="#C26A3D"/><g stroke="#E8A272" stroke-width="20" stroke-linecap="round"><path d="M135 315L76 294"/><path d="M258 156L222 104"/><path d="M450 95L450 32"/><path d="M642 156L678 104"/><path d="M765 315L824 294"/></g></svg>
+        <div class="phone"><div><img src="img/today.jpg" width="640" height="1300" alt="The Today screen, with Exodus 16 ready to read and a 30-day streak"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <p class="eyebrow">Seek Him Daily</p>
-  <h1>Read the Bible, one chapter a day.</h1>
-  <p>Seek Him Daily is an iPhone and iPad app for building a daily Bible reading habit.</p>
-  <p><a href="privacy.html">Privacy policy</a> · <a href="mailto:benewell85@gmail.com">Contact</a></p>
+<section class="part">
+  <div class="wrap row">
+    <div>
+      <h2>In the morning, put Him before the scroll</h2>
+      <p class="say">Pick the apps that pull at you. They stay paused until you’ve read ten verses, then they open for the rest of the day.</p>
+      <ul class="points">
+        <li><strong>Too full a day?</strong> Tap “Not today” and they open, with no guilt.</li>
+        <li><strong>Resting?</strong> Your rest day is never paused.</li>
+        <li><strong>Private.</strong> Apple never tells us which apps you pick.</li>
+      </ul>
+    </div>
+    <div class="show"><div class="phone"><div><img src="img/shield.jpg" width="640" height="1300" loading="lazy" alt="The pause screen: Seek Him first. Read 10 verses and your apps open for the day"></div></div></div>
+  </div>
+</section>
+
+<section class="part read">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Understand what you’re reading</h2>
+      <p class="say">Read in the King James Version, World English Bible or Berean Standard Bible, or have the chapter read aloud.</p>
+    </div>
+    <div class="duo">
+      <div class="panel">
+        <h3>Know the story first</h3>
+        <p>A short guide opens each chapter: what happens, why it matters and what to look for.</p>
+        <div class="phone"><div><img src="img/reader.jpg" width="640" height="1300" loading="lazy" alt="A chapter guide for Exodus 16, Bread from heaven"></div></div>
+      </div>
+      <div class="panel">
+        <h3>Ask when you’re stuck</h3>
+        <p>Type a question about the chapter. AI answers it, with verses you can open and check for yourself.</p>
+        <div class="phone"><div><img src="img/ask.jpg" width="640" height="1300" loading="lazy" alt="A question about manna, answered with verses from Exodus and John"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap row flip">
+    <div>
+      <h2>Every chapter adds to the story</h2>
+      <p class="say">Fill Noah’s ark as you read Genesis. Build the tabernacle in Exodus. There’s a drawing to gather from every chapter of the Bible, and a keepsake for every book you finish.</p>
+    </div>
+    <div class="show"><div class="phone"><div><img src="img/collection.jpg" width="640" height="1300" loading="lazy" alt="Noah's ark filled with pairs of animals, one for each chapter of Genesis"></div></div></div>
+  </div>
+</section>
+
+<section class="part" style="padding-top:0">
+  <div class="wrap row">
+    <div>
+      <h2>A habit you don’t have to keep alone</h2>
+      <p class="say">Share a code with a friend and count the days in a row you both read.</p>
+      <ul class="points">
+        <li><strong>Grace for missed days.</strong> Olive branches cover a slip, and you can set a weekly rest day.</li>
+        <li><strong>Family plans.</strong> Follow your own reading plan and one with your family, side by side.</li>
+        <li><strong>Your notes stay yours.</strong> Friends see only your first name and the days you read.</li>
+      </ul>
+    </div>
+    <div class="show"><div class="phone"><div><img src="img/friends.jpg" width="640" height="1300" loading="lazy" alt="Friend streaks with Hannah, Caleb and Micah"></div></div></div>
+  </div>
+</section>
+
+<section class="part night">
+  <div class="wrap row flip">
+    <div>
+      <h2>At night, a softer light</h2>
+      <p class="say">Dark mode turns the page a warm lamplight brown for reading before bed. Highlight a whole verse or just the words you want to hold on to.</p>
+    </div>
+    <div class="show"><div class="phone dark"><div><img src="img/night-reader.jpg" width="640" height="1300" loading="lazy" alt="Psalm 23 in dark mode with two highlights"></div></div></div>
+  </div>
+</section>
+
+<section class="part cost">
+  <div class="wrap">
+    <h2>God’s Word is always free here</h2>
+    <div class="grid">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">Always</p>
+        <p>The whole Bible in three translations, search, highlights, notes and tags.</p>
+      </div>
+      <div class="plan plus">
+        <h3>Plus</h3>
+        <p class="price">$6.99 a month or $59.99 a year</p>
+        <p>Pausing apps until you read, chapter guides, asking about a chapter, listening, streaks, friend streaks and the collection.</p>
+        <p>Your first 14 days are free, with no sign-up and no card.</p>
+      </div>
+    </div>
+    <p class="small">After the 14 days, new subscribers also get a 3-day free trial. Subscriptions renew automatically until you cancel, and you can cancel any time in your Apple ID settings. US prices. No ads, no tracking.</p>
+  </div>
+</section>
 </main>
+
+<div class="close">
+  <div class="wrap">
+    <svg class="dove" role="img" aria-label="Olive the dove" viewBox="0 0 100 100" ><path d="M24,63 L7,55 Q9,62 10,65 Q5,70 4,77 L27,72Z" fill="#e3e8d8" stroke="#3b2a20" stroke-width="3" stroke-linejoin="round"/><path d="M20,64 C20,48 34,41 50,44 C53,32 63,25 74,26 C85,27 90,39 84,50 C80,70 64,82 44,80 C30,79 20,74 20,64Z" fill="#fcfbf7" stroke="#3b2a20" stroke-width="3" stroke-linejoin="round"/><path d="M28,58 C38,46 60,46 68,60 C60,70 50,72 42,70 C34,68 30,64 28,58Z" fill="#e3e8d8" stroke="#3b2a20" stroke-width="3" stroke-linejoin="round"/><path d="M38,60 Q47,65 57,62 M35,65 Q43,69 51,68" fill="none" stroke="#b4bca4" stroke-width="1.8" stroke-linecap="round"/><circle cx="75" cy="37" r="4.4" fill="#3b2a20"/><circle cx="76.5" cy="35.2" r="1.7" fill="#fff"/><ellipse cx="71" cy="46" rx="4.5" ry="2.7" fill="#f29b94" opacity=".7"/><path d="M90,41 Q97,50 92,61" fill="none" stroke="#5b7a33" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="96" cy="48" rx="5.2" ry="2.6" fill="#8db255" stroke="#3b2a20" stroke-width="1.6" transform="rotate(70 96 48)"/><ellipse cx="88" cy="55" rx="5.2" ry="2.6" fill="#8db255" stroke="#3b2a20" stroke-width="1.6" transform="rotate(-40 88 55)"/><ellipse cx="94" cy="60" rx="5.2" ry="2.6" fill="#8db255" stroke="#3b2a20" stroke-width="1.6" transform="rotate(30 94 60)"/><circle cx="91" cy="48" r="2.4" fill="#4e5f2a" stroke="#3b2a20" stroke-width="1.2"/><path d="M84,34 L95,39 L84,44Z" fill="#f2b23a" stroke="#3b2a20" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <blockquote>
+      <h2>“But seek ye first the kingdom of God, and his righteousness”</h2>
+      <cite>Matthew 6:33, KJV</cite>
+    </blockquote>
+    <a class="btn" href="https://apps.apple.com/app/id6836085130">Get it on the App Store</a>
+    <footer><a href="privacy.html">Privacy policy</a><a href="mailto:support@seekhimdaily.app">Contact</a></footer>
+  </div>
+</div>
 </body>
 </html>
