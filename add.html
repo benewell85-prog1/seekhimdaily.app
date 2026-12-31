@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read with me on Seek Him Daily</title>
+<meta name="description" content="A friend invited you to read the Bible together on Seek Him Daily.">
+<meta property="og:title" content="Read the Bible with me on Seek Him Daily">
+<meta property="og:description" content="One chapter a day, and a friend streak to keep us going.">
+<style>
+  :root { --bg: #F4F3EE; --card: #FFFFFF; --ink: #1C2433; --muted: #5F6875; --navy: #1E3050; --olive: #6F8443; --line: #E2E4DA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12161E; --card: #1B212C; --ink: #ECEDE8; --muted: #A7AEB8; --navy: #9DB4DA; --olive: #A9BC7E; --line: #2C3442; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 48px 22px 64px; text-align: center; }
+  .eyebrow { color: var(--olive); font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0 0 10px; }
+  p { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 24px 0; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .code { font-family: Georgia, serif; font-size: 34px; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 12px; }
+  .btn { display: block; width: 100%; padding: 15px; border-radius: 14px; font-size: 17px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; margin: 10px 0 0; }
+  .primary { background: var(--navy); color: var(--bg); }
+  .ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--line); }
+  ol { text-align: left; color: var(--muted); padding-left: 22px; margin: 0; }
+  li { margin: 6px 0; }
+  .verse { font-family: Georgia, serif; font-style: italic; color: var(--muted); margin-top: 32px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Seek Him Daily</p>
+  <h1>Read the Bible with me</h1>
+  <p>A friend invited you to read one chapter a day together, and keep a friend streak going.</p>
+
+  <div class="card" id="has-code" hidden>
+    <p class="label">Their friend code</p>
+    <p class="code" id="code"></p>
+    <a class="btn primary" id="open">Open in Seek Him Daily</a>
+    <button class="btn ghost" id="copy" type="button">Copy code</button>
+  </div>
+
+  <a class="btn primary" id="get" href="https://apps.apple.com/app/id6836085130">Get Seek Him Daily on the App Store</a>
+
+  <div class="card">
+    <ol>
+      <li>Install Seek Him Daily and open it.</li>
+      <li>Go to the <strong>Friends</strong> tab and add your first name.</li>
+      <li id="step3">Enter your friend’s code and tap <strong>Add</strong>.</li>
+    </ol>
+  </div>
+
+  <p class="verse">“Two are better than one.” Ecclesiastes 4:9</p>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get("code") || "";
+    var code = raw.trim().toUpperCase();
+    if (!/^[A-Z]{2,10}-[A-Z0-9]{3,8}$/.test(code)) return;
+    document.getElementById("has-code").hidden = false;
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "seekhimdaily://add?code=" + encodeURIComponent(code);
+    document.getElementById("get").className = "btn ghost";
+    document.getElementById("step3").textContent = "Enter the code " + code + " and tap Add (or come back here and tap Open in Seek Him Daily).";
+    document.getElementById("copy").onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(
+        function () { b.textContent = "Copied"; },
+        function () { b.textContent = code; }
+      );
+    };
+  })();
+</script>
+</body>
+</html>
