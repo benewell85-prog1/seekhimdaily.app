@@ -81,6 +81,8 @@ a:focus-visible { outline: 3px solid var(--ray); outline-offset: 4px; border-rad
 .gets li { position: relative; text-wrap: pretty; padding: 0 0 0 2rem; margin-top: .85rem; }
 .gets li::before { content: ""; position: absolute; left: .35rem; top: .3rem; width: .42rem; height: .82rem; border: solid var(--olive); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
 .gets strong { font-weight: 650; }
+.plan .also { margin-top: 1.4rem; }
+.also + .gets { margin-top: 0; }
 .plan .btn { margin-top: 1.8rem; }
 .plan .then { margin-top: 1rem; }
 .small { font-size: .95rem; color: var(--muted); margin-top: 1.4rem; max-width: 46rem; }
@@ -218,6 +220,7 @@ footer a { padding: .5rem 0; text-underline-offset: 4px; }
       <div class="plan plus">
         <h3>Plus</h3>
         <p class="price">Free for your first 14 days. <span style="white-space:nowrap">No sign-up,</span> no card.</p>
+        <p class="also">Everything in Free, plus:</p>
         <ul class="gets">
           <li><strong>Seek Him First.</strong> Pause the apps you pick until you’ve read.</li>
           <li><strong>The Collection.</strong> Help the animals board Noah’s ark two by two, build the Tabernacle, and more. Every book is a new world to build.</li>
