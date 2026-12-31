@@ -73,11 +73,16 @@ a:focus-visible { outline: 3px solid var(--ray); outline-offset: 4px; border-rad
 .night p.say { color: #C9BCA8; }
 .night .phone { box-shadow: 0 0 0 1px #4A3D2D, 0 0 90px rgba(225, 180, 95, .13); background: #2A231B; }
 
-.cost .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem; margin-top: 2.6rem; }
+.cost .grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.5rem; margin-top: 2.6rem; align-items: start; }
 .plan { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 2.2rem; }
 .plan.plus { background: var(--gold); border-color: #E6D6AC; }
 .plan .price { font-size: 1.05rem; font-weight: 650; margin: .5rem 0 1rem; }
-.plan p + p { margin-top: .9rem; }
+.gets { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.gets li { position: relative; text-wrap: pretty; padding: 0 0 0 2rem; margin-top: .85rem; }
+.gets li::before { content: ""; position: absolute; left: .35rem; top: .3rem; width: .42rem; height: .82rem; border: solid var(--olive); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.gets strong { font-weight: 650; }
+.plan .btn { margin-top: 1.8rem; }
+.plan .then { margin-top: 1rem; }
 .small { font-size: .95rem; color: var(--muted); margin-top: 1.4rem; max-width: 46rem; }
 
 .close { background: linear-gradient(180deg, #1E3050, #14223B); color: var(--cream); text-align: center; padding: 6rem 0 2.2rem; }
@@ -204,13 +209,26 @@ footer a { padding: .5rem 0; text-underline-offset: 4px; }
       <div class="plan">
         <h3>Free</h3>
         <p class="price">Always</p>
-        <p>The whole Bible in three translations, search, highlights, notes and tags.</p>
+        <ul class="gets">
+          <li>The whole Bible in three translations</li>
+          <li>Search</li>
+          <li>Highlights, notes and tags</li>
+        </ul>
       </div>
       <div class="plan plus">
         <h3>Plus</h3>
-        <p class="price">$6.99 a month or $59.99 a year</p>
-        <p>Pausing apps until you read, chapter guides, asking about a chapter, listening, streaks, friend streaks and the collection.</p>
-        <p>Your first 14 days are free, with no sign-up and no card.</p>
+        <p class="price">Free for your first 14 days. <span style="white-space:nowrap">No sign-up,</span> no card.</p>
+        <ul class="gets">
+          <li><strong>Put Him before your phone.</strong> The apps you pick stay paused until you’ve read.</li>
+          <li><strong>Understand every chapter.</strong> A short guide shows what happens, why it matters and what to look for.</li>
+          <li><strong>Ask when you’re stuck.</strong> Get a clear answer, with verses to check it against.</li>
+          <li><strong>Listen along.</strong> Have any chapter read aloud, verse by verse.</li>
+          <li><strong>Build a habit that lasts.</strong> Keep a daily streak, with grace when you miss a day.</li>
+          <li><strong>Read with someone you love.</strong> Count the days in a row you both read.</li>
+          <li><strong>Watch your reading add up.</strong> Gather a drawing from each of the Bible’s 1,189 chapters.</li>
+        </ul>
+        <a class="btn" href="https://apps.apple.com/app/id6836085130">Start your 14 free days</a>
+        <p class="then">Keep Plus after that for $59.99 a year (about $5 a month) or $6.99 a month.</p>
       </div>
     </div>
     <p class="small">After the 14 days, new subscribers also get a 3-day free trial. Subscriptions renew automatically until you cancel, and you can cancel any time in your Apple ID settings. US prices. No ads, no tracking.</p>
